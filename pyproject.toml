@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "prompt-injection-boundary-tagger"
+version = "0.1.0"
+description = "Wraps untrusted RAG, email, and web chunks in HMAC-keyed randomized XML boundaries and inspects outputs for spoofing or fence leakage"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "Ejaj Mahmud", email = "dev@ejajmahmud.com"}
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+]
+dependencies = []
+
+[project.scripts]
+prompt-injection-boundary-tagger = "prompt_injection_boundary_tagger.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["prompt_injection_boundary_tagger*"]
